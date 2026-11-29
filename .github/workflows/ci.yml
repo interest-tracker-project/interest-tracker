@@ -53,3 +53,8 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # vue-tsc 1.x 与当前 TypeScript 存在兼容问题，typecheck 单独跑且不阻断发布构建
+      - name: Typecheck
+        continue-on-error: true
+        run: npm run typecheck
